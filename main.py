@@ -1,32 +1,41 @@
-"""Session Has Expired entry: one line that rewrites the login notice.
+"""v2 revision: keep the checkout seats, sharpen the ownership.
 
-The notice promises security; the sting is what it secured for someone
-else. Two checkout seats, held just long enough to lose. Punch last.
+Fresh pairwise pass: the 47-fields, warning-loop, and bank lines lean on
+form/security/unsaved-work/minutes angles the field has saturated, and the
+OTP line explains its joke without a loss. The queue line stings, but its
+"saved your place" twist sits in the crowded "we kept X" family and a queue
+can be rejoined. Seats cannot: someone else is already sitting in them.
+
+So v2 tightens v1 instead of swapping angles. "though" goes (it telegraphs
+the turn), "you picked" comes in (the seats were chosen, not generic), and
+the reveal still lands on the final word: now.
 """
 
 import os
 from pathlib import Path
 
-LINE = (
-    "Your session expired at checkout. The two seats are safe, though: "
-    "someone else is sitting in them now."
-)
+# Three beats: the notice, the false reassurance, the reveal.
+NOTICE = "Your session expired at checkout."
+REASSURANCE = "The two seats you picked are safe:"
+REVEAL = "someone else is sitting in them now."
+
+LINE = f"{NOTICE} {REASSURANCE} {REVEAL}"
 
 
-def entry_path() -> Path:
-    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
+def resolve_output_dir() -> Path:
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
-def main() -> None:
-    target = entry_path()
+def emit(line: str, directory: Path) -> None:
     try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(LINE, encoding="utf-8")
-        target.chmod(0o644)
+        directory.mkdir(parents=True, exist_ok=True)
+        entry = directory / "entry.txt"
+        entry.write_text(line, encoding="utf-8")
+        entry.chmod(0o644)
     except OSError:
         pass
-    print(LINE)
+    print(line)
 
 
 if __name__ == "__main__":
-    main()
+    emit(LINE, resolve_output_dir())
